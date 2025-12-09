@@ -9,5 +9,5 @@
   "keywords": ["commonjs", "ES", "module"],
   "author": "Valentina Iramain",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "module"
 }

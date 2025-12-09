@@ -19,11 +19,22 @@ if (argumentos.length !== 0) {
     const maxParseado = parseInt(argumentos[1])
 
     if (!isNaN(minParseado) && !isNaN(maxParseado)) {
-        min = minParseado
-        max = maxParseado
+        if (minParseado <= maxParseado) {
+            min = minParseado
+            max = maxParseado
+        } else if (minParseado >= maxParseado) {
+            min = maxParseado
+            max = minParseado
+        }
 
-        // generar aleatorio
-        // console.log('El número aleatorio creado es: ', getRandomIntInclusive(min, max))
+    } else if (!isNaN(minParseado) && isNaN(maxParseado)) {
+        min = minParseado
+        max = 100
+        console.log('No se pudo usar el número máximo, en su lugar usaremos 100.', min, ' ',max)
+    } else if (isNaN(minParseado) && !isNaN(maxParseado)) {
+        min = 1
+        max = maxParseado
+        console.log('No se pudo usar el número mínimo, en su lugar usaremos 1.', min, ' ',max)
     } else {
         console.log('No se pudieron usar los número usados por el usuario, en su lugar crearemos el número con valores del 1 al 100')
     }
